@@ -1,1 +1,90 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Générateur Aléatoire</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0066ff, #00c6ff);
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+.container {
+  background: white;
+  color: #123;
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 400px;
+  margin: 30px auto;
+}
+h1 { color: #0066ff; }
+input {
+  width: 85%;
+  padding: 12px;
+  margin: 10px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  font-size: 17px;
+}
+button {
+  background: #0066ff;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 10px;
+  font-size: 17px;
+  margin-top: 15px;
+}
+#resultat {
+  color: #0066ff;
+  font-size: 25px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎲 Générateur Aléatoire</h1>
+<p>Choisis tes paramètres</p>
+
+<input type="number" id="minimum" placeholder="Minimum">
+<input type="number" id="maximum" placeholder="Maximum">
+<input type="number" id="quantite" placeholder="Quantité">
+
+<br>
+<button onclick="generer()">GÉNÉRER</button>
+
+<div id="resultat"></div>
+</div>
+
+<script>
+function generer() {
+  const min = Number(document.getElementById("minimum").value);
+  const max = Number(document.getElementById("maximum").value);
+  const q = Number(document.getElementById("quantite").value);
+  const resultat = document.getElementById("resultat");
+
+  if (!Number.isInteger(min) || !Number.isInteger(max) ||
+      !Number.isInteger(q) || max < min || q < 1 ||
+      q > max - min + 1) {
+    resultat.textContent = "Vérifie les valeurs saisies.";
+    return;
+  }
+
+  let nombres = [];
+  while (nombres.length < q) {
+    let n = Math.floor(Math.random() * (max - min + 1)) + min;
+    if (!nombres.includes(n)) nombres.push(n);
+  }
+
+  resultat.textContent = nombres.join(" - ");
+}
+</script>
+</body>
+</html>
+
