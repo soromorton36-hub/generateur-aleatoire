@@ -1,0 +1,25 @@
+GÉNÉRATEUR ALÉATOIRE — PROJET ANDROID
+
+Contenu :
+- main.py : application avec interface et bouton.
+- buildozer.spec : configuration de compilation APK.
+
+IMPORTANT SUR LES PROBABILITÉS
+Le fichier Python original utilise les seuils 0.03, 0.535 et 0.985.
+Cela correspond à environ 3 %, 50,5 %, 45 % et 1,5 % (et non aux
+pourcentages écrits dans ses commentaires : 3 %, 50,5 %, 48 % et 0,5 %).
+Le projet conserve les seuils du code exécutable original.
+
+CRÉER L'APK
+Buildozer se compile normalement dans un environnement Linux (par exemple
+Ubuntu ou une machine Linux/WSL). Pydroid 3 seul ne compile pas directement
+un APK.
+
+Dans le dossier du projet, avec Buildozer installé, lance :
+    buildozer android debug
+
+Le fichier APK sera normalement créé dans le dossier bin/.
+Transfère ensuite l'APK sur ton téléphone Android et ouvre-le pour l'installer.
+Android peut demander d'autoriser l'installation depuis cette source.
+
+Ce ZIP contient le projet source, pas encore un APK compilé.

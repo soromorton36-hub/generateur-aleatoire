@@ -1,0 +1,22 @@
+import random
+
+def generate_random_number():
+    # Generate a random float between 0 and 1
+    random_value = random.uniform(0, 1)
+    
+    if random_value <= 0.03:
+        # 3% chance for number 1
+        return 1
+    elif random_value <= 0.535:
+        # 50.5% chance for numbers between 1.01 and 2.00
+        return round(random.uniform(1.01, 2.00), 2)
+    elif random_value <= 0.985:
+        # 48% chance for numbers between 2.01 and 5.00
+        return round(random.uniform(2.01, 5.00), 2)
+    else:
+        # 0.5% chance for numbers above 5.00
+        return round(random.uniform(5.01, 10.00), 2)
+
+# Generate and print a random number
+random_num = generate_random_number()
+print("Generated random number:", random_num)
